@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुभ होली - बधाई संदेश</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b, #f9d423, #2193b0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 400px;
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            padding: 25px;
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff416c;
+        }
+
+        #wish-message {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: bold;
+            min-height: 2em;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .ad-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wish-card">
+
+        <!-- Image removed -->
+
+        <h1>🌸 शुभ होली 🌸</h1>
+
+        <div class="input-group">
+            <input type="text" id="userName" placeholder="अपना नाम लिखें" oninput="updateMessage()">
+        </div>
+
+        <div id="wish-message">
+            तैयार हो जाइये होली के रंगों के लिए! ✨
+        </div>
+
+        <button onclick="shareOnWhatsApp()" class="whatsapp-btn">
+            🟢 WhatsApp पर शेयर करें
+        </button>
+
+        <footer>
+            यह Holi Wish खास आपके लिए बनाया गया है ✨
+        </footer>
+
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '582d31e14f04377bf0e09e18de1c122a',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/582d31e14f04377bf0e09e18de1c122a/invoke.js"></script>
+        </div>
+
+    </div>
+
+    <script>
+        function updateMessage() {
+            const name = document.getElementById('userName').value;
+            const display = document.getElementById('wish-message');
+
+            if (name.trim() !== "") {
+                display.innerHTML = `आपको और आपके परिवार को <span style="color:#d81b60;">${name}</span> की तरफ से शुभ होली 🎨`;
+            } else {
+                display.innerHTML = "तैयार हो जाइये होली के रंगों के लिए! ✨";
+            }
+        }
+
+        function shareOnWhatsApp() {
+            const name = document.getElementById('userName').value.trim();
+            const currentUrl = window.location.href;
+
+            if (name === "") {
+                alert("कृपया अपना नाम लिखें");
+                return;
+            }
+
+            const message = `${name} की तरफ से आपको और आपके परिवार को शुभ होली 🌸\nयहाँ से अपनी Holi Wish बनाएं:\n${currentUrl}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
